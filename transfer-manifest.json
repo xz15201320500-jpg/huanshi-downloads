@@ -1,0 +1,698 @@
+{
+  "version": "0.5.42",
+  "baselineTag": "v0.5.41",
+  "transferTag": "v0.5.42-final-transfer",
+  "targetTag": "v0.5.42",
+  "files": [
+    {
+      "name": "Huanshi-0.5.42-mac-arm64.zip",
+      "size": 1040232770,
+      "sha256": "069a3941ec22cf337ff79ffbd3ca1e88769a03f050c35a4adf3268c00e70695b",
+      "baselineName": "Huanshi-0.5.41-mac-arm64.zip",
+      "baselineSha256": "4d847de5346671878ec56061515e5a9c70027c310811eab9b288fc2cd0385a27",
+      "patchSha256": "a5d9b4c02d7e0f7ce456e165b1cdfd23678213dbce18d1873b79ad82a80aee5c",
+      "parts": [
+        {
+          "name": "p-arm64-zip-000.part",
+          "size": 8388608,
+          "sha256": "bd0a18ffab55085a6f51316d5e948768f6d83f3d3a55a53f93aa533096885a6e"
+        },
+        {
+          "name": "p-arm64-zip-001.part",
+          "size": 8388608,
+          "sha256": "6088956791c0a8a063767dc9345cc12bb1637ed266ac7569d6c6379dd08c515d"
+        },
+        {
+          "name": "p-arm64-zip-002.part",
+          "size": 8388608,
+          "sha256": "194af030606be053e69f57884d52ddb2a80242d0f79e308faa443462e28a00a3"
+        },
+        {
+          "name": "p-arm64-zip-003.part",
+          "size": 3240596,
+          "sha256": "0853faab4f70efe3e9750bb9b1fa20e331203a00c68d3a57f95836c9042df9a7"
+        }
+      ]
+    },
+    {
+      "name": "Huanshi-0.5.42-mac-arm64.dmg",
+      "size": 1055243855,
+      "sha256": "7ecf83169be6f9729aec35a35622d87fd57a443d30efbacd89919fda8705ebc0",
+      "baselineName": "Huanshi-0.5.41-mac-arm64.dmg",
+      "baselineSha256": "d8acc737804f510cff00040278778bb0b21786b7fb5f27479e80aadeb0924e8f",
+      "patchSha256": "de8a9ce12fca6b89a8d73450ff9d908736a490fcb15b1b187926eb5e25a19fed",
+      "parts": [
+        {
+          "name": "p-arm64-dmg-000.part",
+          "size": 8388608,
+          "sha256": "d8b36171f3c52df590b79d13230961a4f438d091b46bb6a8a03ff487cb3d1c6e"
+        },
+        {
+          "name": "p-arm64-dmg-001.part",
+          "size": 8388608,
+          "sha256": "ca84117bed7295675d5733cf6336e12d74b003c8561653d911349de81fd50da9"
+        },
+        {
+          "name": "p-arm64-dmg-002.part",
+          "size": 8388608,
+          "sha256": "681e1c0d9dc8528e7199f6b3544d47d2fee6a3c5942ee16f64e78c533ce2dadd"
+        },
+        {
+          "name": "p-arm64-dmg-003.part",
+          "size": 8388608,
+          "sha256": "cc8f3b8fc025b2b3c04c42181c52f79133687237c7989cad23e7989fcef4d174"
+        },
+        {
+          "name": "p-arm64-dmg-004.part",
+          "size": 8388608,
+          "sha256": "64ce814ae5ec616575ff8c9d7acb82440aed5ed88a54aff25ab860323bfa76aa"
+        },
+        {
+          "name": "p-arm64-dmg-005.part",
+          "size": 8388608,
+          "sha256": "2da37e8b0d171bfe76af038fb6054cf304dab2d52d1b12d933fa117f46b3cfe2"
+        },
+        {
+          "name": "p-arm64-dmg-006.part",
+          "size": 8388608,
+          "sha256": "4ec3bc82339d42be77ae483927175291820487c32c42a44a31b61b09ea0d9f0d"
+        },
+        {
+          "name": "p-arm64-dmg-007.part",
+          "size": 8388608,
+          "sha256": "d810f34d4cb8195ecc0ef25f765643f5ff7165b6c2738744835f7da40435d6cc"
+        },
+        {
+          "name": "p-arm64-dmg-008.part",
+          "size": 8388608,
+          "sha256": "e5c3287754b277769699e59d7a5f8d7f748b5f9443d4f70c3451afd1afe5dc24"
+        },
+        {
+          "name": "p-arm64-dmg-009.part",
+          "size": 8388608,
+          "sha256": "eb2aad14c02f02d29366bb43d13dcc50a928e2019318363b11cd840784770c2f"
+        },
+        {
+          "name": "p-arm64-dmg-010.part",
+          "size": 8388608,
+          "sha256": "425238f35e7da4cb5e146c685697dec0a6b93f83501076d6d94db16041e89dc3"
+        },
+        {
+          "name": "p-arm64-dmg-011.part",
+          "size": 8388608,
+          "sha256": "286555853cf1363b32362c5539753ee9a772546eb40cf91307497803175d60f4"
+        },
+        {
+          "name": "p-arm64-dmg-012.part",
+          "size": 8388608,
+          "sha256": "0a1f4131cc00edae4f56b2e287f123ebd95dbd96eeb05850265ca1badd058626"
+        },
+        {
+          "name": "p-arm64-dmg-013.part",
+          "size": 8388608,
+          "sha256": "9bfc3c41d579e6c508d8a2070072e6e06f74f577e0768fd1487f4855c875a34e"
+        },
+        {
+          "name": "p-arm64-dmg-014.part",
+          "size": 8388608,
+          "sha256": "3a5b82cd02e695229f72b7f725e883b097e1fb1fa7c6087a5eeb0f00c712bf2f"
+        },
+        {
+          "name": "p-arm64-dmg-015.part",
+          "size": 8388608,
+          "sha256": "72575972ed7d745b6ed5c00cb233f2e3bdee60c1edf86a797aed553c2468a733"
+        },
+        {
+          "name": "p-arm64-dmg-016.part",
+          "size": 8388608,
+          "sha256": "2eeb9bca44f5b3a0abe570162979557d29734b4aefbe9f87c66db2d400ba64ab"
+        },
+        {
+          "name": "p-arm64-dmg-017.part",
+          "size": 8388608,
+          "sha256": "d3567e250c6d3ba4f677a438f3e85f72eda2230c8890a65addb4522111409449"
+        },
+        {
+          "name": "p-arm64-dmg-018.part",
+          "size": 8388608,
+          "sha256": "043bb68bf6efe98fae4100f381600fc04cb541d776ee5da539b5b14d637d1077"
+        },
+        {
+          "name": "p-arm64-dmg-019.part",
+          "size": 8388608,
+          "sha256": "f011e80ce3f972f50966036c05bbbc936e1cc5e4fb66c5acab1c936070d63952"
+        },
+        {
+          "name": "p-arm64-dmg-020.part",
+          "size": 8388608,
+          "sha256": "b17b24c170bc50425ea1760329e5b16bd75d1fcaf148eb536b758ede7116d0ba"
+        },
+        {
+          "name": "p-arm64-dmg-021.part",
+          "size": 8388608,
+          "sha256": "2587fc197d9b74a771d8fac50790faf775ddaf6991e4d8737f42737393723019"
+        },
+        {
+          "name": "p-arm64-dmg-022.part",
+          "size": 8388608,
+          "sha256": "de5235e731c602898772833641ea54e88e6abb2e712ec0f348ee2ac45eae6138"
+        },
+        {
+          "name": "p-arm64-dmg-023.part",
+          "size": 8388608,
+          "sha256": "8fa3606ada249c94d78a81173444cb4e40dbbc7d9c3492a1f7edd61c3c75b470"
+        },
+        {
+          "name": "p-arm64-dmg-024.part",
+          "size": 8388608,
+          "sha256": "88192948647b8a12101766372bf6b2eda48aec3559cf991964e24cbdd2fa6b5c"
+        },
+        {
+          "name": "p-arm64-dmg-025.part",
+          "size": 8388608,
+          "sha256": "d7bee9959bf86b9bcff326c826575bb62f892ce2a73903f2ff03159d03e95ce0"
+        },
+        {
+          "name": "p-arm64-dmg-026.part",
+          "size": 8388608,
+          "sha256": "cfcb950dc8bdcf304290b282a39600a99bcf9f0a4f68db2792c1a042fb3bd6ff"
+        },
+        {
+          "name": "p-arm64-dmg-027.part",
+          "size": 8388608,
+          "sha256": "e3bab183549a14559b97f5002effcb409b36f57095fc65c9d1a01b97bded6fd5"
+        },
+        {
+          "name": "p-arm64-dmg-028.part",
+          "size": 8388608,
+          "sha256": "909128fee4721aa84cf521847d52bc4a6c2794c54743869d36d62266998c1540"
+        },
+        {
+          "name": "p-arm64-dmg-029.part",
+          "size": 8388608,
+          "sha256": "5a2a5ad319340f60ff4b4254788292f2168da6e559cee424931bebd66621527f"
+        },
+        {
+          "name": "p-arm64-dmg-030.part",
+          "size": 8388608,
+          "sha256": "3001d9ceaf2091215e6a95932fbd99e65b08314273c23bc8da275a64432cd736"
+        },
+        {
+          "name": "p-arm64-dmg-031.part",
+          "size": 8388608,
+          "sha256": "34f2bc94b999e5076df6faf4cadd72b811f94a7e02b5aa96bfb7a4195aa75fd6"
+        },
+        {
+          "name": "p-arm64-dmg-032.part",
+          "size": 8388608,
+          "sha256": "508625f0e47d0e1fc429ee54508b780779120ea4a12c94fa77d3faa9998f76aa"
+        },
+        {
+          "name": "p-arm64-dmg-033.part",
+          "size": 8388608,
+          "sha256": "9ed6ef7a04f45b35e1760c0cc7d7bfe3597b21fc04de809485bbf534be0dbe6e"
+        },
+        {
+          "name": "p-arm64-dmg-034.part",
+          "size": 8388608,
+          "sha256": "9bf42a390eacbb483ce7146d567906d4490ecfd41c55d938931d2b1768de4816"
+        },
+        {
+          "name": "p-arm64-dmg-035.part",
+          "size": 8388608,
+          "sha256": "540f50fd9a316ddd71e9a1abdba26b16778fbafd0d7554552fe56e9449818f0d"
+        },
+        {
+          "name": "p-arm64-dmg-036.part",
+          "size": 8388608,
+          "sha256": "86ad560f1919dd1a75aaf2d54c2c78be0d80db567f9655317a836aabbfad1090"
+        },
+        {
+          "name": "p-arm64-dmg-037.part",
+          "size": 8388608,
+          "sha256": "9896e2f4b9f3f7409190a8acda9af35f8813f6c1032c4b5b88be0ecb1f263158"
+        },
+        {
+          "name": "p-arm64-dmg-038.part",
+          "size": 8388608,
+          "sha256": "1a33a0801bad20adb425a6d3cbff355c0aa156fa12da82e2bb7e74552671b70f"
+        },
+        {
+          "name": "p-arm64-dmg-039.part",
+          "size": 8388608,
+          "sha256": "1cb770eceebe4ebf7c8ca9f571dfc8a3d2f6c9d9d400f1fd18ad30184b6bc850"
+        },
+        {
+          "name": "p-arm64-dmg-040.part",
+          "size": 8388608,
+          "sha256": "2f2f2d21df7f0d15a1385243cdc6d3e7429a0680707ddf028460a0fcf55df3a5"
+        },
+        {
+          "name": "p-arm64-dmg-041.part",
+          "size": 8388608,
+          "sha256": "7aefa2c6cd8d41cfe06852555a356c94027a8b37749261a911aa41eb2f682940"
+        },
+        {
+          "name": "p-arm64-dmg-042.part",
+          "size": 2147168,
+          "sha256": "e62ecfbd4ddd73db5b9b94b38cf064ea8c1057ee107d3a267ea5d1c26e26fc2d"
+        }
+      ]
+    },
+    {
+      "name": "Huanshi-0.5.42-mac-x64.zip",
+      "size": 1075468569,
+      "sha256": "bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25",
+      "baselineName": "Huanshi-0.5.41-mac-x64.zip",
+      "baselineSha256": "48f3ce01ccb3d2bb1e3d840feafa3da9bb832c5e4fa65dbcaf8cc077e191517e",
+      "patchSha256": "74e71b0d74ebcb2a3ee842687a830619531ad3c9ebae2ac8f207974f49b43a84",
+      "parts": [
+        {
+          "name": "p-x64-zip-000.part",
+          "size": 8388608,
+          "sha256": "107b1fe69c391215d31befb1208fd373fec87b66fcb131879bd95ea982f51515"
+        },
+        {
+          "name": "p-x64-zip-001.part",
+          "size": 8388608,
+          "sha256": "9122d41edd5fd2ac9e8663d02d382657d68b2f62a3aaad632befe96004172a38"
+        },
+        {
+          "name": "p-x64-zip-002.part",
+          "size": 8388608,
+          "sha256": "9246998ebe485250fe5b83e973cbdbc3e24367cec579b54b0437a83feddd53ff"
+        },
+        {
+          "name": "p-x64-zip-003.part",
+          "size": 8388608,
+          "sha256": "1cc49f957bf5a5bf6e10fc16eb008cfa55dfeb388339b638041afe4cbea7ded7"
+        },
+        {
+          "name": "p-x64-zip-004.part",
+          "size": 1515758,
+          "sha256": "f0e75ccc6982a70f8e2ff92863016291e6a88081d6f6ea1b12da46867814f129"
+        }
+      ]
+    },
+    {
+      "name": "Huanshi-0.5.42-mac-x64.dmg",
+      "size": 1094431853,
+      "sha256": "3f386a049f634333a9c207ea14fe503cb59f7a98b6325518f1241bfef4c9ccaa",
+      "baselineName": "Huanshi-0.5.41-mac-x64.dmg",
+      "baselineSha256": "1c4ef09eb087d451c408bd398c030a5636897aac7e6dcd65707ea3d1c24abe35",
+      "patchSha256": "a4231164a13f50aa8e6819860f479a465cedfe44d802e2076fee2d77b1499912",
+      "parts": [
+        {
+          "name": "p-x64-dmg-000.part",
+          "size": 8388608,
+          "sha256": "95131f369d3cd1d08a2eb9a35ba220647e58bf54ed4d9204e1d4aafeb14917c0"
+        },
+        {
+          "name": "p-x64-dmg-001.part",
+          "size": 8388608,
+          "sha256": "07564b07a50678f7df9e7f19ab51e1a1878676e7b75ee4667f9d9b65aac074e0"
+        },
+        {
+          "name": "p-x64-dmg-002.part",
+          "size": 8388608,
+          "sha256": "312a1dcc537f77179ddc5b8d5358dc19e78f1ccee6429f327ae1cbf0a862c61f"
+        },
+        {
+          "name": "p-x64-dmg-003.part",
+          "size": 8388608,
+          "sha256": "4585fe80e9a67ae7ee0d8287b52537fa5014437fe0a1c3ee40d327a4c5700510"
+        },
+        {
+          "name": "p-x64-dmg-004.part",
+          "size": 8388608,
+          "sha256": "4cf4761d3b0a43439c50d88035982634147a20e58119655233b27bbd24f7532c"
+        },
+        {
+          "name": "p-x64-dmg-005.part",
+          "size": 8388608,
+          "sha256": "e9f58c91a4038c4511e4891597665c8b3c6701b06668e9d5a60967ff7f005c6b"
+        },
+        {
+          "name": "p-x64-dmg-006.part",
+          "size": 8388608,
+          "sha256": "c3613ccfa670efadab3a9a4da6a0114befdbc2ea158987f59f1e7dc38667fa01"
+        },
+        {
+          "name": "p-x64-dmg-007.part",
+          "size": 8388608,
+          "sha256": "51e28afa8dbad9db8bba942e2018a893b5699a35e720f1ff19a7dcf8a8952e8a"
+        },
+        {
+          "name": "p-x64-dmg-008.part",
+          "size": 8388608,
+          "sha256": "f89bef9cc4b4c861e09ce91982af5ea2e9001e5b3827def74c57248b48ebaa82"
+        },
+        {
+          "name": "p-x64-dmg-009.part",
+          "size": 8388608,
+          "sha256": "60a59c0fa0d99be545037693cc4ca3867a0d27642b74aef02e15b9cbe220119f"
+        },
+        {
+          "name": "p-x64-dmg-010.part",
+          "size": 8388608,
+          "sha256": "b752d1875c245157d50a2d2b6f789eb6bf9b3ecc21239e4b937bd223c4e8fc16"
+        },
+        {
+          "name": "p-x64-dmg-011.part",
+          "size": 8388608,
+          "sha256": "b3dbcbcfb31286676be278440b720106c52f6c32997fd4437b5e8b3cbb1283ef"
+        },
+        {
+          "name": "p-x64-dmg-012.part",
+          "size": 8388608,
+          "sha256": "a4587a1fdcae9fb2d98140507070e4293d45e8d9fc4b388db36ff22d50fa6583"
+        },
+        {
+          "name": "p-x64-dmg-013.part",
+          "size": 8388608,
+          "sha256": "f4b863959d03429a87fa119c93bde2b76dbf393f2bbc88891f6bd55bc3b35147"
+        },
+        {
+          "name": "p-x64-dmg-014.part",
+          "size": 8388608,
+          "sha256": "e1437c40eddafe6a148245ed8551eb85d5cb3cef4f2991fd57b337178b2f2f19"
+        },
+        {
+          "name": "p-x64-dmg-015.part",
+          "size": 8388608,
+          "sha256": "32ed2f995690fffd35818633577b84c171f3a9e5d63e3e0e7668fdd2ee946e56"
+        },
+        {
+          "name": "p-x64-dmg-016.part",
+          "size": 8388608,
+          "sha256": "2a26597f2c3dfe1a7e4d4e11f71112455ad87777eeb8a42fdc4f976ca09c03c4"
+        },
+        {
+          "name": "p-x64-dmg-017.part",
+          "size": 8388608,
+          "sha256": "260741542a2ac8ceabf0c903a3f78b6a51c6128f4972b6d06ef9b6fd42c5fc10"
+        },
+        {
+          "name": "p-x64-dmg-018.part",
+          "size": 8388608,
+          "sha256": "d8491ec93b586a8874d7ef13d6bacea42f0e0f71ec8280a6419cc25e22d1aa52"
+        },
+        {
+          "name": "p-x64-dmg-019.part",
+          "size": 8388608,
+          "sha256": "88bd06abe45ad5a59dfb8165dd30e6bdb6c5ed3e8398c449316ae45e320020d4"
+        },
+        {
+          "name": "p-x64-dmg-020.part",
+          "size": 8388608,
+          "sha256": "e05f32e8051433545d7d1d149971ebe821d69b8e42bb5ce314696a68c6f2a20e"
+        },
+        {
+          "name": "p-x64-dmg-021.part",
+          "size": 8388608,
+          "sha256": "8cfd47e2f6821dde0d151d0e8839c8d79810a69c527163d55bf93e1c0d4dddcc"
+        },
+        {
+          "name": "p-x64-dmg-022.part",
+          "size": 8388608,
+          "sha256": "1aa50b2d0ca2aff3df310331bc234db7d9e22b00da1cbe2e109e398af147d8cd"
+        },
+        {
+          "name": "p-x64-dmg-023.part",
+          "size": 8388608,
+          "sha256": "e71361063d968b27643b6838faf7a068b939798128b92c4930dd5ce8d1c9cdf4"
+        },
+        {
+          "name": "p-x64-dmg-024.part",
+          "size": 8388608,
+          "sha256": "b2b5ba71b50ed0bc1e316320d55ac9da5a0c0a0901d4ded4987227c56f3c5e23"
+        },
+        {
+          "name": "p-x64-dmg-025.part",
+          "size": 8388608,
+          "sha256": "35bb7b4ece4bc86e1c8b5aea325fb064c028e55e2a9e7ca97d6ccadfa5068dc8"
+        },
+        {
+          "name": "p-x64-dmg-026.part",
+          "size": 8388608,
+          "sha256": "716806dd1851668654b16047b7ded3dd57c2d06fa434ebb3c87cf3c58248230c"
+        },
+        {
+          "name": "p-x64-dmg-027.part",
+          "size": 8388608,
+          "sha256": "b258ff56b7a6f2ab1600a0c0c80b08d6604d06ec23ddf6badf84f9ade5df1e31"
+        },
+        {
+          "name": "p-x64-dmg-028.part",
+          "size": 8388608,
+          "sha256": "d15af9bd5b8f9594176692fa020c79cb7dfde39bd218d6c006cee8a6bdb8f6eb"
+        },
+        {
+          "name": "p-x64-dmg-029.part",
+          "size": 8388608,
+          "sha256": "11605dc4516b236ed2e18de822c315fa6e466ba3465b7ac122b670cef5b11051"
+        },
+        {
+          "name": "p-x64-dmg-030.part",
+          "size": 8388608,
+          "sha256": "27509537ecd1c36e5137645d557213ac920cf9616da5bbe2dd4e76de299cbbdd"
+        },
+        {
+          "name": "p-x64-dmg-031.part",
+          "size": 8388608,
+          "sha256": "d88915e3830c79fb1317540d3ad50683cf32c0880d48551476a8ea9dcebf41c8"
+        },
+        {
+          "name": "p-x64-dmg-032.part",
+          "size": 8388608,
+          "sha256": "a0c98e3198f23cf0d6cf3981d5d7d3e971c619b31887568080a38597ce037874"
+        },
+        {
+          "name": "p-x64-dmg-033.part",
+          "size": 8388608,
+          "sha256": "e4965b00373202825281a1c5e5de1d1a5cc9eef21a8529dcdc909d425aaf5422"
+        },
+        {
+          "name": "p-x64-dmg-034.part",
+          "size": 8388608,
+          "sha256": "e693c4c257a9d2a01cad4f2641b25620ad97a8672adca278f89244f091c4a4f5"
+        },
+        {
+          "name": "p-x64-dmg-035.part",
+          "size": 8388608,
+          "sha256": "2ebc2ccd1ff05bec7f4257092350c686da879b871664ed66b67540f0311ba994"
+        },
+        {
+          "name": "p-x64-dmg-036.part",
+          "size": 8388608,
+          "sha256": "ad08c81525d8ecb2f96af52b00eaa36edab8f56d549c1126975abe01684e50eb"
+        },
+        {
+          "name": "p-x64-dmg-037.part",
+          "size": 8388608,
+          "sha256": "878cb18c459044fc6261e8d522b855bae6174a92b493d0f56b1ed56060e17472"
+        },
+        {
+          "name": "p-x64-dmg-038.part",
+          "size": 8388608,
+          "sha256": "bb20b5fbd338db50c3b8d2171bd603aace1282efe59faced464a1cd42c9ba893"
+        },
+        {
+          "name": "p-x64-dmg-039.part",
+          "size": 8388608,
+          "sha256": "a731187d42acbd43da3023f6dd537c755bb910a40d52650f1e9145533fb63543"
+        },
+        {
+          "name": "p-x64-dmg-040.part",
+          "size": 8388608,
+          "sha256": "b43d0571730f5ced9e7840bc528135cb321945dbbd16f149b4686f7ca43a1c52"
+        },
+        {
+          "name": "p-x64-dmg-041.part",
+          "size": 8388608,
+          "sha256": "2cacf423858f27f35e71173b2bf676483e0aa3b95c8982528af3ac41ac10fce9"
+        },
+        {
+          "name": "p-x64-dmg-042.part",
+          "size": 8388608,
+          "sha256": "6542e0cdd1dd83e241883bb16c28a24e51c3b2daa19c4686856fd3e1a451d1ff"
+        },
+        {
+          "name": "p-x64-dmg-043.part",
+          "size": 8388608,
+          "sha256": "8bacb3228ec6e380cb8d79bb193c08e498541d79273e25a24ede5c4797c90108"
+        },
+        {
+          "name": "p-x64-dmg-044.part",
+          "size": 942884,
+          "sha256": "b3a433b0d6a8e388c7215a998786e2409f83321e3c691f41e50b0bb688ed5ae3"
+        }
+      ]
+    },
+    {
+      "name": "Huanshi-0.5.42-win-x64.exe",
+      "size": 840093840,
+      "sha256": "63ce221c40f73fa1b51ce692d62b014663c13630839a7c629828521b157255a6",
+      "baselineName": "Huanshi-0.5.41-win-x64.exe",
+      "baselineSha256": "a3617520b307f6e702f0531436265991986b76820190ec884adffbcbecd27631",
+      "patchSha256": "b6fe856b20effbe02f9c98ebf4480f5c09c23c44828142aa80e03f4a6d1debe2",
+      "parts": [
+        {
+          "name": "p-win-x64-000.part",
+          "size": 8388608,
+          "sha256": "100434801794a8ea58f5610f2f718645f770f42b4e51ddc7e7484cb3d35375dc"
+        },
+        {
+          "name": "p-win-x64-001.part",
+          "size": 8388608,
+          "sha256": "ce8dc577a443f1ebee0a7f5cdc08a0779cc5fbe8bdcfeabf7cdea94fcc8d41c3"
+        },
+        {
+          "name": "p-win-x64-002.part",
+          "size": 8388608,
+          "sha256": "b75f2d2c5575dc1085a275748dc2b9da05e4dddce92c88856301d95b11e85fcb"
+        },
+        {
+          "name": "p-win-x64-003.part",
+          "size": 8388608,
+          "sha256": "ee3c5ad6b14bf7cef066461296f4bbafee4af3bbfc73f5ac4b730ed8513c081f"
+        },
+        {
+          "name": "p-win-x64-004.part",
+          "size": 8388608,
+          "sha256": "05fc916952a43317ac869359e2f9f7a2c295f1fd6e00c5192d7b6e65fd623e2a"
+        },
+        {
+          "name": "p-win-x64-005.part",
+          "size": 8388608,
+          "sha256": "b1ba5a4a7e50dada11c8f7bf36f7fdd2fd3917471ff0d214aab9ad7773e207bb"
+        },
+        {
+          "name": "p-win-x64-006.part",
+          "size": 8388608,
+          "sha256": "7386de2b4267e5a564f828695c828fc093bbab4a9245370f53999f49703530bf"
+        },
+        {
+          "name": "p-win-x64-007.part",
+          "size": 8388608,
+          "sha256": "0055e02c016635d20c13f5ea9cc17077b52efd124f9eb9318695cafde43f5347"
+        },
+        {
+          "name": "p-win-x64-008.part",
+          "size": 8388608,
+          "sha256": "e863e460a47627740c1027f192726252bb806097b107d4c6f61cb785de7afc28"
+        },
+        {
+          "name": "p-win-x64-009.part",
+          "size": 8388608,
+          "sha256": "bbccf24549efa0e930998b02ca25c9fbbf81c9a9e931d8cb297ea80ef24692ef"
+        },
+        {
+          "name": "p-win-x64-010.part",
+          "size": 8388608,
+          "sha256": "cf73608bedd142941c398d0f24f8136968194d654f27f4b5830b2695ee0e1360"
+        },
+        {
+          "name": "p-win-x64-011.part",
+          "size": 8388608,
+          "sha256": "874811a69fba52b057fe72247149226cb93df987ca3fda91ce6831b529819c3b"
+        },
+        {
+          "name": "p-win-x64-012.part",
+          "size": 8388608,
+          "sha256": "ffee67d0925c52e90352af89cb09e9c6c4b79db5c31ba24108ec14ca93def672"
+        },
+        {
+          "name": "p-win-x64-013.part",
+          "size": 8388608,
+          "sha256": "444abcf0e720e638db0c829e41a224f04784a463ec940e8cc34d1558d8d254f2"
+        },
+        {
+          "name": "p-win-x64-014.part",
+          "size": 8388608,
+          "sha256": "5a802c58d73b17794b8750caa6ea52336ca83a550bf9edd1228cdca500267431"
+        },
+        {
+          "name": "p-win-x64-015.part",
+          "size": 8388608,
+          "sha256": "9dc6659844dc7f6a89eb21bd7a873e7a0979622f7efa5c91362f6519336d9aac"
+        },
+        {
+          "name": "p-win-x64-016.part",
+          "size": 8388608,
+          "sha256": "6d8d1d7e6d0ac65b0b3d04a4bb672f1a543a577777e3fcb8fb3afa2626108d5d"
+        },
+        {
+          "name": "p-win-x64-017.part",
+          "size": 8388608,
+          "sha256": "ab3f5939729f414dd6047acbb4a80d18a26aa2e87b76c9d9a6faf1041bfc9b65"
+        },
+        {
+          "name": "p-win-x64-018.part",
+          "size": 8388608,
+          "sha256": "885fbee54607b7535b887ef770e8bca2e379295d8158f0e2d2aaa5a275b18d74"
+        },
+        {
+          "name": "p-win-x64-019.part",
+          "size": 8388608,
+          "sha256": "d4e20b2ec3a34fc71ad84eff395f9ecbeea91f253074cfe06e8a572bb1ec3905"
+        },
+        {
+          "name": "p-win-x64-020.part",
+          "size": 8388608,
+          "sha256": "0a49195340592fe07147ffac59e4c57d3e917c3ccdca40b923da505c131676d0"
+        },
+        {
+          "name": "p-win-x64-021.part",
+          "size": 8388608,
+          "sha256": "a90e66617a457479196729ad5e0861516b7fe0f94b7996d2a19633a07651f1ae"
+        },
+        {
+          "name": "p-win-x64-022.part",
+          "size": 8388608,
+          "sha256": "3f8a0cf30e62aae213593fc19e20a0c6b41429963908de1ac492fae9daffa5c1"
+        },
+        {
+          "name": "p-win-x64-023.part",
+          "size": 8388608,
+          "sha256": "e2e38db92ecadd6cda15926e74fa21a4a683f1fee36b4a6e169e65faebf855e5"
+        },
+        {
+          "name": "p-win-x64-024.part",
+          "size": 8388608,
+          "sha256": "bec0a750298e7edb169475ccf68ca324ff3b5f543b50b7dd62ab7decd3c43263"
+        },
+        {
+          "name": "p-win-x64-025.part",
+          "size": 8388608,
+          "sha256": "232eb315edde57ec1d2a0a499c8cd0ceed0c1e736710fe7983da26decf9b337e"
+        },
+        {
+          "name": "p-win-x64-026.part",
+          "size": 8388608,
+          "sha256": "01f287f651229c83424e21fef38f22cfbbc669ab11e079b5cff0b03c1b80e718"
+        },
+        {
+          "name": "p-win-x64-027.part",
+          "size": 8388608,
+          "sha256": "c29b7409057d04913fe8e9b61740809b50e4493f380cb0adf293285dede375ab"
+        },
+        {
+          "name": "p-win-x64-028.part",
+          "size": 8388608,
+          "sha256": "6e9b2b3e69011f01e95c5078aa90db885fdb8f37341a0049a38c87272b7ccaba"
+        },
+        {
+          "name": "p-win-x64-029.part",
+          "size": 8388608,
+          "sha256": "c19c42eda86814066962de015f464f1da1ea8a902a71e126d298883a4b2edf30"
+        },
+        {
+          "name": "p-win-x64-030.part",
+          "size": 7269027,
+          "sha256": "75f6c3c714ecff23d73d33b88b59ddcea2403e93de124e942f369b06cb929e47"
+        }
+      ]
+    }
+  ]
+}
