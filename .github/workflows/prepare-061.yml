@@ -1,0 +1,64 @@
+name: Prepare 0.6.1 download draft
+on:
+  push:
+    branches: [codex/stage-0.6.1]
+permissions:
+  contents: write
+concurrency:
+  group: draft-061
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify immutable candidate files and attach them to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib,json,os,subprocess,time,urllib.request,urllib.error
+          from pathlib import Path
+          root=Path('.github/candidates/0.6.1'); target=Path(os.environ['RUNNER_TEMP'])/'assets';target.mkdir()
+          repo=os.environ['GITHUB_REPOSITORY']
+          def gh(args):return subprocess.check_output(['gh',*args])
+          def draft():
+           matches=[r for r in json.loads(gh(['api','repos/'+repo+'/releases?per_page=100'])) if r['tag_name']=='v0.6.1']
+           assert len(matches)==1 and matches[0]['draft'], 'Candidate must remain a draft'
+           assert matches[0]['body'].strip()==(root/'notes.md').read_text().strip()
+           return matches[0]
+          def digest(file):
+           h=hashlib.sha256()
+           with file.open('rb') as f:
+            for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+           return h.hexdigest()
+          draft()
+          for item in json.loads((root/'assets.json').read_text()):
+           name=item['name'];assert Path(name).name==name
+           file=target/name
+           if 'url' in item:
+            assert item['url'].startswith('https://huanshi-releases-cn-2026.oss-cn-beijing.aliyuncs.com/releases/')
+            for attempt in range(90):
+             try:
+              with urllib.request.urlopen(urllib.request.Request(item['url'],method='HEAD'),timeout=30) as response:
+               assert int(response.headers['Content-Length'])==item['size'];break
+             except urllib.error.HTTPError as error:
+              if error.code!=404 or attempt==89:raise
+              time.sleep(20)
+            subprocess.run(['curl','-fsSL','--retry','3','--max-time','600',item['url'],'-o',str(file)],check=True)
+           else:file.write_bytes((root/name).read_bytes())
+           assert file.stat().st_size==item['size'] and digest(file)==item['sha256'],name
+           current=draft();existing=next((a for a in current['assets'] if a['name']==name),None)
+           if existing:
+            assert existing['size']==item['size'] and existing['digest']=='sha256:'+item['sha256'],name
+           else:
+            gh(['release','upload','v0.6.1','--repo',repo,str(file)])
+           current=draft();asset=next(a for a in current['assets'] if a['name']==name)
+           assert asset['size']==item['size'] and asset['digest']=='sha256:'+item['sha256'],name
+           print('Verified draft artifact:',name,flush=True);file.unlink()
+          assert len(draft()['assets'])==15
+          print('All draft artifacts ready; release was NOT published.')
+          PYTHON
