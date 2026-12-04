@@ -8,7 +8,7 @@ permissions:
 jobs:
   diagnose:
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -43,7 +43,8 @@ jobs:
           QA_CACHE: ${{ matrix.scenario }}
           TARGET_SHA: ${{ matrix.targetSha }}
           BRIDGE_SHA: ${{ matrix.bridgeSha }}
-          QA_INSTALL_WAIT_SECONDS: '180'
+          QA_INSTALL_WAIT_SECONDS: '300'
+          QA_REPACK: 'true'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

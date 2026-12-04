@@ -30,14 +30,36 @@ module.exports=async function check({root,old,suffix,cache,oldCache,report,save,
   assert.equal(process.env.GITHUB_ACTIONS,'true')
   const target=process.env.QA_TARGET, n='Huanshi-'+target+'-'+suffix
   const win=process.platform==='win32',manifest=win?'latest.yml':'latest-mac.yml'
-  const expected=[process.env.TARGET_SHA,Number(process.env.PACKAGE_BYTES)]
+  let expected=[process.env.TARGET_SHA,Number(process.env.PACKAGE_BYTES)]
   const base=process.env.QA_BASE
   const source='https://huanshi.gcnh.cc/desktop-updates/compat/'
-  const meta=fs.readFileSync(path.join(__dirname,'candidate',manifest),'utf8').replace(/^(  - url: )(Huanshi-[^\r\n]+\.(?:zip|exe))$/gm,(_,prefix,name)=>prefix+source+name)
+  let meta=fs.readFileSync(path.join(__dirname,'candidate',manifest),'utf8').replace(/^(  - url: )(Huanshi-[^\r\n]+\.(?:zip|exe))$/gm,(_,prefix,name)=>prefix+source+name)
+  let repacked=null;
+  if(process.env.QA_REPACK==='true') {
+    assert(!win && process.env.QA_COLD==='true');
+    const cp=require('node:child_process'),crypto=require('node:crypto');
+    const dir=path.join(root,'repack'),original=path.join(root,'candidate-original.zip');
+    fs.mkdirSync(dir,{recursive:true});
+    cp.execFileSync('curl',['-fsSL','--retry','3','-o',original,source+n],{timeout:300000});
+    assert.equal(await digest(original),expected[0]);
+    cp.execFileSync('ditto',['-x','-k',original,dir],{timeout:300000});
+    repacked=path.join(root,n);
+    cp.execFileSync('ditto',['-c','-k','--keepParent','--sequesterRsrc','--zlibCompressionLevel','9',path.join(dir,'幻视.app'),repacked],{timeout:900000});
+    const size=fs.statSync(repacked).size;assert(size<1073741824,'Repacked ZIP still exceeds old updater limit');
+    const sha512=crypto.createHash('sha512');for await(const chunk of fs.createReadStream(repacked))sha512.update(chunk);
+    report.repacked={originalSize:fs.statSync(original).size,size,sha256:await digest(repacked),sha512:sha512.digest('base64')};
+    cp.execFileSync('python3',[path.join(__dirname,'compare-zip.py'),original,repacked],{timeout:300000});
+    cp.execFileSync('codesign',['--verify','--deep','--strict',path.join(dir,'幻视.app')],{timeout:180000});
+    expected=[report.repacked.sha256,size];process.env.QA_SIZE=String(size);save();
+  }
   const http=require('node:http')
-  const server=http.createServer((req,res)=>{if(req.url.split('?')[0]==='/'+manifest)res.end(meta);else res.writeHead(404).end()})
+  const server=http.createServer((req,res)=>{if(req.url.split('?')[0]==='/'+manifest)res.end(meta);else if(repacked&&req.url==='/'+n){res.writeHead(200,{'Content-Length':fs.statSync(repacked).size});fs.createReadStream(repacked).pipe(res)}else res.writeHead(404).end()})
   await new Promise(r=>server.listen(0,'127.0.0.1',r))
-  const feed='http://127.0.0.1:'+server.address().port+'/'
+  const feed='http://127.0.0.1:'+server.address().port+'/';
+  if(repacked){
+    meta=meta.replace(/(  - url: )[^\r\n]+mac-x64\.zip\r?\n    sha512: [^\r\n]+\r?\n    size: \d+/, '$1'+feed+n+'\n    sha512: '+report.repacked.sha512+'\n    size: '+report.repacked.size);
+    assert(meta.includes(feed+n));
+  }
   fs.mkdirSync(cache,{recursive:true});if(process.env.QA_COLD==='true') fs.rmSync(oldCache,{force:true});else fs.copyFileSync(old,oldCache)
   report.oldInstalled=installedVersion();assert(report.oldInstalled===base||report.oldInstalled===base+'.0')
   const profile=path.join(win?process.env.APPDATA:path.join(require('node:os').homedir(),'Library','Application Support'),'huanshi')
