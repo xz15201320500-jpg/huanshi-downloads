@@ -44,7 +44,7 @@ module.exports=async function check({root,old,suffix,cache,oldCache,report,save,
     assert.equal(await digest(original),expected[0]);
     cp.execFileSync('ditto',['-x','-k',original,dir],{timeout:300000});
     repacked=path.join(root,n);
-    cp.execFileSync('ditto',['-c','-k','--keepParent','--sequesterRsrc','--zlibCompressionLevel','9',path.join(dir,'幻视.app'),repacked],{timeout:900000});
+    cp.execFileSync('ditto',['-c','-k','--keepParent','--norsrc','--noextattr','--zlibCompressionLevel','9',path.join(dir,'幻视.app'),repacked],{timeout:900000});
     const size=fs.statSync(repacked).size;assert(size<1073741824,'Repacked ZIP still exceeds old updater limit');
     const sha512=crypto.createHash('sha512');for await(const chunk of fs.createReadStream(repacked))sha512.update(chunk);
     report.repacked={originalSize:fs.statSync(original).size,size,sha256:await digest(repacked),sha512:sha512.digest('base64')};
