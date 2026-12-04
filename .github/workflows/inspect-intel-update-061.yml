@@ -1,0 +1,57 @@
+name: Inspect published Intel native update path
+'on':
+  push:
+    branches:
+      - codex/inspect-intel-update-061
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - runner: macos-15-intel
+            base: 0.5.42
+            hash: bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25
+            cold: 'true'
+            size: 1075798266
+            bytes: 1075798266
+            scenario: ali-native
+            targetSha: 2aa7a178e382470e7bb93382f4d6da9896791cdf60be80952f728284d3b6e762
+            bridgeSha: 42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/installer-inspection
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install historical client and upgrade through its updater
+        run: node .github/installer-inspection/run.cjs
+        env:
+          QA_TARGET: 0.6.1
+          QA_BASE: ${{ matrix.base }}
+          QA_HASH: ${{ matrix.hash }}
+          QA_COLD: ${{ matrix.cold }}
+          QA_SIZE: ${{ matrix.size }}
+          PACKAGE_BYTES: ${{ matrix.bytes }}
+          QA_CACHE: ${{ matrix.scenario }}
+          TARGET_SHA: ${{ matrix.targetSha }}
+          BRIDGE_SHA: ${{ matrix.bridgeSha }}
+          QA_INSTALL_WAIT_SECONDS: '180'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-${{ matrix.runner }}-${{ matrix.base }}-${{ matrix.cold }}
+          path: |-
+            ${{ runner.temp }}/hs-upgrade-qa/evidence.json
+            ${{ runner.temp }}/hs-upgrade-qa/app.log
+
+            ${{ runner.temp }}/hs-upgrade-qa/install-diagnostics.json
+            ${{ runner.temp }}/hs-upgrade-qa/native-updater-events.jsonl
+          retention-days: 30

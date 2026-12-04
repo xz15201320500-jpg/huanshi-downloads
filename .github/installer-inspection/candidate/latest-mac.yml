@@ -1,0 +1,18 @@
+version: 0.6.1
+releaseNotes: "# 幻视 0.6.1 更新公告\n\n新增 AI 学习与经验复用能力，让 AI 在日常使用中积累经验，越用越聪明。\n\n- AI 对话具备基础的学习能力：从已成功完成并核验的任务中积累操作经验。\n- 再次遇到相似任务时，可复用合适的方法，减少重复探索与操作，逐渐熟悉你的工作方式。\n- 学习与复用覆盖文件、表格、代码、桌面操作、生图及已授权工具等任务。\n- 经验按账号和项目独立保存，支持查看、暂停和删除；执行时仍会核对当前要求与权限，并保留任务恢复和防重复执行保护。\n"
+files:
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/Huanshi-0.6.1-mac-x64.zip
+    sha512: DQxBLsU7a48NOy9sqyeRolkKhmpugqQZhvzZMSTQang9yeUAmFngZKOo6smfuuS3a8hqOUdlAHRXW9zhTS4myw==
+    size: 1075798266
+  - url: Huanshi-0.6.1-mac-x64.dmg
+    sha512: NSYrcLRpwgEACQXvEsv5rhQMs/+0gE7SLS1BmSnBOnvgr5p713R9aZrrVgumv+CcpS/OrxqCwHE5j/m1XGI+fQ==
+    size: 1094812878
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/Huanshi-0.6.1-mac-arm64.zip
+    sha512: 6L5wu5v7lEzXVgJesGmwiBLiwVf+rMMlmycQNMRZonvGki2w/+lVFx3nKVIa4tXx3pZ9/JyrX/5c9Cwteao2eA==
+    size: 1040562692
+  - url: Huanshi-0.6.1-mac-arm64.dmg
+    sha512: XsqKQcrooYZbMzM59o9Ljp5UZ2UFpxADgGoiM3gI1uI1oFWWpNbIuCo8uu4ox/GKHKcyY8tM5kw+huprs0y5VQ==
+    size: 1055636011
+path: Huanshi-0.6.1-mac-x64.zip
+sha512: DQxBLsU7a48NOy9sqyeRolkKhmpugqQZhvzZMSTQang9yeUAmFngZKOo6smfuuS3a8hqOUdlAHRXW9zhTS4myw==
+releaseDate: '2026-12-04T06:39:08.917Z'
