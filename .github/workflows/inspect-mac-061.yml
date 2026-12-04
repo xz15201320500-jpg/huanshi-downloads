@@ -1,0 +1,50 @@
+name: Inspect public Intel installer signing
+on:
+  push:
+    branches: [codex/inspect-mac-061]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - name: Verify the published baseline and inspect system validation
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/signature-inspection"
+          mkdir -p "$root"
+          curl -fsSL --retry 2 --max-time 300 https://github.com/xz15201320500-jpg/huanshi-downloads/releases/download/v0.5.42/Huanshi-0.5.42-mac-x64.zip -o "$root/baseline.zip"
+          echo "bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25  $root/baseline.zip" | shasum -a 256 -c -
+          ditto -x -k "$root/baseline.zip" "$root/extracted"
+          python3 - <<'PYTHON'
+          import os,json,subprocess,time
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'signature-inspection';bundle=root/'extracted/幻视.app'
+          report={'publicBaseline':'0.5.42','architecture':subprocess.check_output(['uname','-m'],text=True).strip(),'system':subprocess.check_output(['sw_vers'],text=True)}
+          def inspect(label,args):
+           start=time.monotonic()
+           with (root/(label+'.log')).open('wb') as log:
+            proc=subprocess.Popen(args,stdout=log,stderr=log)
+            try:proc.wait(timeout=40)
+            except subprocess.TimeoutExpired:
+             sample=subprocess.run(['sample',str(proc.pid),'1','1','-file',str(root/(label+'.sample.txt'))],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=20)
+             report[label+'Sample']={'status':sample.returncode,'output':(sample.stdout+sample.stderr).decode(errors='replace')[-2000:]}
+             try:proc.wait(timeout=80)
+             except subprocess.TimeoutExpired:proc.kill();proc.wait();report[label+'TimedOut']=True
+           report[label]={'status':proc.returncode,'seconds':round(time.monotonic()-start,2)}
+           (root/'report.json').write_text(json.dumps(report,indent=2))
+          inspect('identity',['codesign','-d','-r-',str(bundle)])
+          inspect('signature',['codesign','--verify','--ignore-resources','--verbose=2',str(bundle)])
+          inspect('deep',['codesign','--verify','--deep','--strict','--verbose=2',str(bundle)])
+          print(json.dumps(report))
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-intel-signature-inspection
+          path: |
+            ${{ runner.temp }}/signature-inspection/*.json
+            ${{ runner.temp }}/signature-inspection/*.log
+            ${{ runner.temp }}/signature-inspection/*.sample.txt
+          retention-days: 1
