@@ -1,0 +1,29 @@
+name: Restage verified 0.6.1 draft
+on:
+  push:
+    branches: [codex/restage-061]
+permissions:
+  contents: write
+concurrency:
+  group: draft-061
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify draft safety checks
+        run: python3 .github/verify-restage-061.py
+      - name: Reconstruct and verify revised installer; keep release draft
+        run: python3 .github/restage-061.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: revised-draft-receipt
+          path: ${{ runner.temp }}/restage-061/receipt.json
+          retention-days: 30

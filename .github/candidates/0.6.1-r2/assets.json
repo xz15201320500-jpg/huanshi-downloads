@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Huanshi-0.6.1-mac-arm64.dmg",
+    "size": 1055636011,
+    "sha256": "f02bc25a18ec6b411015c01e6997b0e260dfd816c6d87dac83e83af2b871fa7f"
+  },
+  {
+    "name": "Huanshi-0.6.1-mac-arm64.dmg.blockmap",
+    "size": 1096766,
+    "sha256": "22168f3576cb4f6579404532dd277f20c93372d2e5ddbe9be5607ff5e3095ac4"
+  },
+  {
+    "name": "Huanshi-0.6.1-mac-arm64.zip",
+    "size": 1040562692,
+    "sha256": "40679e164127240d68b08a4ecf9f00a27fc82fb51672aabb26ccd07fa0d5e42c"
+  },
+  {
+    "name": "Huanshi-0.6.1-mac-arm64.zip.blockmap",
+    "size": 1064992,
+    "sha256": "8d323cb63c6ffeaeadb613902f9927d89a263b10e5f980edfedf24c92af51399"
+  },
+  {
+    "name": "Huanshi-0.6.1-mac-x64.dmg",
+    "size": 1094812878,
+    "sha256": "06f95664b49b7ac95da6079ef3a41e325d7eed6d3f92cffba53b196367ead179"
+  },
+  {
+    "name": "Huanshi-0.6.1-mac-x64.dmg.blockmap",
+    "size": 1140468,
+    "sha256": "7069cd2a25a6b13ca269ac4d1ac2776ff9640a3dac2489a2437b835363c1709c"
+  },
+  {
+    "name": "Huanshi-0.6.1-win-x64.exe",
+    "size": 841083984,
+    "sha256": "bcb857d8bb076435d2315e6812fe0639a55c165b7b4cdf2c4b0bc4a9dc58f146"
+  },
+  {
+    "name": "Huanshi-0.6.1-win-x64.exe.blockmap",
+    "size": 874385,
+    "sha256": "a24915de46ff9ea0587d39dcb4ae4799297254d2e5ab05aa66d1a18e39d087e3"
+  },
+  {
+    "name": "Huanshi-DeltaSetup-0.6.1-win-x64.exe",
+    "size": 7201288,
+    "sha256": "42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e"
+  },
+  {
+    "name": "Huanshi-0.6.1-r2-mac-x64.zip",
+    "size": 1059929919,
+    "sha256": "0db2437374abc3781ae2ebb612a4daf0fe241dc05306ba30e4aa70e973c403e3"
+  },
+  {
+    "name": "Huanshi-0.6.1-r2-mac-x64.zip.blockmap",
+    "size": 1082058,
+    "sha256": "dce0b416f3a69f609544812cb8894904cce84240e38a083b16df220fc096406f"
+  },
+  {
+    "name": "Huanshi-Delta-0.6.1-r2-mac-universal.zip",
+    "size": 6412426,
+    "sha256": "75621e5ce6485417f44612664cc0621fe28d2a38650ada5eec39f24a9460d8f6"
+  },
+  {
+    "name": "latest.yml",
+    "size": 1090,
+    "sha256": "b593286f3ff075965c90cd97099f7d054a8c92ece24fda8fcdaba250ab2cf593"
+  },
+  {
+    "name": "latest-mac.yml",
+    "size": 1572,
+    "sha256": "ba0d84479be691474dd39948ef8ad452603a011b246580fffcfbdd30ed9f958d"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 1189,
+    "sha256": "13ba4d74d5f85fe3d024ee8f5949df16b6c3d1eaa1bcd850138925ea2dd02a8c"
+  }
+]
