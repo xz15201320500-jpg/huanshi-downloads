@@ -28,7 +28,8 @@ async function mainInspector() {
 
 module.exports=async function check({root,old,suffix,cache,oldCache,report,save,tick,start,devPage,installedVersion,processIds,sleep,sys,digest}) {
   assert.equal(process.env.GITHUB_ACTIONS,'true')
-  const target=process.env.QA_TARGET, n='Huanshi-'+target+'-'+suffix
+  const target=process.env.QA_TARGET, n=process.env.QA_FILE||('Huanshi-'+target+'-'+suffix)
+  assert(/^[A-Za-z0-9.+-]+\.(zip|exe)$/.test(n))
   const win=process.platform==='win32',manifest=win?'latest.yml':'latest-mac.yml'
   let expected=[process.env.TARGET_SHA,Number(process.env.PACKAGE_BYTES)]
   const base=process.env.QA_BASE
@@ -100,6 +101,7 @@ module.exports=async function check({root,old,suffix,cache,oldCache,report,save,
     ws.close();socket.close()
     for(let i=0;i<Number(process.env.QA_INSTALL_WAIT_SECONDS||480)/2;i++){await sleep(2000);try{if(installedVersion().startsWith(target))break}catch{}}
     report.installed=installedVersion();assert(report.installed.startsWith(target));tick('installed')
+    report.installedAsarSha256=await digest(path.join(require('node:os').homedir(),'Applications','幻视.app','Contents','Resources','app.asar'));assert.equal(report.installedAsarSha256,process.env.QA_ASAR_SHA)
     for(let i=0;i<30;i++){try{if(processIds().split(/\s+/).some(x=>x&&x!==String(report.launchPid))){report.relaunched=true;break}}catch{};await sleep(1000)}
     if(!report.relaunched){await start();const page=await devPage();assert.equal((await page.call('window.huanshiDesktop.updates.get()')).currentVersion,target);page.ws.close();report.explicitLaunch=true}
     tick('new-running')

@@ -14,15 +14,36 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - runner: macos-15-intel
-            base: 0.5.42
-            hash: bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25
-            cold: 'true'
-            size: 1075798266
-            bytes: 1075798266
-            scenario: ali-native
-            targetSha: 2aa7a178e382470e7bb93382f4d6da9896791cdf60be80952f728284d3b6e762
-            bridgeSha: 42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e
+          - runner: "macos-15-intel"
+            base: "0.5.42"
+            hash: "bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25"
+            cold: "false"
+            size: 1059929919
+            bytes: 242925239
+            scenario: "ali-native"
+            targetSha: "0db2437374abc3781ae2ebb612a4daf0fe241dc05306ba30e4aa70e973c403e3"
+            bridgeSha: "42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e"
+            file: "Huanshi-0.6.1-r2-mac-x64.zip"
+          - runner: "macos-15-intel"
+            base: "0.5.39"
+            hash: "2c32d2a7911b6e19433945a1e603448ba06c86b6f64cd32087033cd16ce1433e"
+            cold: "false"
+            size: 1059929919
+            bytes: 245287557
+            scenario: "ali-native"
+            targetSha: "0db2437374abc3781ae2ebb612a4daf0fe241dc05306ba30e4aa70e973c403e3"
+            bridgeSha: "42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e"
+            file: "Huanshi-0.6.1-r2-mac-x64.zip"
+          - runner: "macos-15-intel"
+            base: "0.5.42"
+            hash: "bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25"
+            cold: "true"
+            size: 1059929919
+            bytes: 1059929919
+            scenario: "ali-native"
+            targetSha: "0db2437374abc3781ae2ebb612a4daf0fe241dc05306ba30e4aa70e973c403e3"
+            bridgeSha: "42fa037e61c260b0d76c35c740494f412ab205680b15f40b17885786e741562e"
+            file: "Huanshi-0.6.1-r2-mac-x64.zip"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,7 +65,8 @@ jobs:
           TARGET_SHA: ${{ matrix.targetSha }}
           BRIDGE_SHA: ${{ matrix.bridgeSha }}
           QA_INSTALL_WAIT_SECONDS: '300'
-          QA_REPACK: 'true'
+          QA_FILE: ${{ matrix.file }}
+          QA_ASAR_SHA: dc0720c44076d4e2c18d895ff7ad88ea3d6cc5baaee4c5fed89bd4c9f49c826f
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,4 +77,4 @@ jobs:
 
             ${{ runner.temp }}/hs-upgrade-qa/install-diagnostics.json
             ${{ runner.temp }}/hs-upgrade-qa/native-updater-events.jsonl
-          retention-days: 30
+          retention-days: 7
