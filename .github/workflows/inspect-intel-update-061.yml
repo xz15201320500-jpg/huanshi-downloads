@@ -1,4 +1,4 @@
-name: Inspect published Intel native update path
+name: Validate final 0.6.1 Intel installed upgrade
 'on':
   push:
     branches:
