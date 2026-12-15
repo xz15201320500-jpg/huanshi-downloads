@@ -1,0 +1,18 @@
+version: 0.6.3
+releaseNotes: "# 幻视 0.6.3 更新公告\n\nAI 使用 Claude 运行框架，增加 Bot 模式。\n"
+files:
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/063/Huanshi-0.6.3-mac-x64.zip
+    sha512: sx7D9QGzGOx+mRYnxm1KzDHvkvS/gPDJTpwNYKBpo7HbkGdtMjG/2Yu8pI8ySXIlTU02bF/+UfgAOqEPSVi6cA==
+    size: 1059560645
+  - url: Huanshi-0.6.3-mac-x64.dmg
+    sha512: 5wZaKyOLim81vksL42CPcei/QwlBJHzEX9WdIWpMVSAC5jq0gej3zAsOdPm7ZKL+CzeFBH+LR5nKEEjhJD2/xw==
+    size: 1075841499
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/063/Huanshi-0.6.3-mac-arm64.zip
+    sha512: yY5ARkp6eEp/PJtEmvoAV/6kVe/zmkSg0YNw0O1Ke62Q4igXJ68exlQ4/a2yx0Wi2l2oY2xXp3RteTy1xAPVJg==
+    size: 1034986351
+  - url: Huanshi-0.6.3-mac-arm64.dmg
+    sha512: vkAbBxfX2ffsv9kUwVfiFiasTp041YaoX1ZLtKh7BYSjrSPxMg8NeYh9g+ge6HqvEQmR1TD9Lf8rZ7yXgzO64Q==
+    size: 1048833727
+path: Huanshi-0.6.3-mac-x64.zip
+sha512: sx7D9QGzGOx+mRYnxm1KzDHvkvS/gPDJTpwNYKBpo7HbkGdtMjG/2Yu8pI8ySXIlTU02bF/+UfgAOqEPSVi6cA==
+releaseDate: '2026-12-15T09:53:56.715Z'

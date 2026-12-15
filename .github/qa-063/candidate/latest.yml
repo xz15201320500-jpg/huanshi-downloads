@@ -1,0 +1,12 @@
+version: 0.6.3
+files:
+  - url: https://huanshi-releases-cn-2026.oss-cn-beijing.aliyuncs.com/releases/tools/0.6.3/Huanshi-DeltaSetup-0.6.3-win-x64.exe
+    sha512: /xDdJjXH+crvMBd1GTtfjfGs3kLuuUsmy8+jjMwv5CpbozdOnd4HtSE6rHHXeOGEMsIx402Vbks1TzVyw8k8Kg==
+    size: 7241224
+path: Huanshi-0.6.3-win-x64.exe
+sha512: rE9TdA9YdYoa9AdjJY+fwvVhwTUK+LwJY/mUwcEC6eyvJM3u75lcfqrG15sN2m0gJ8xhpdRt3ECXBfbx4jkF8A==
+releaseNotes: |
+  # 幻视 0.6.3 更新公告
+
+  AI 使用 Claude 运行框架，增加 Bot 模式。
+releaseDate: '2026-12-15T09:52:22.107Z'
