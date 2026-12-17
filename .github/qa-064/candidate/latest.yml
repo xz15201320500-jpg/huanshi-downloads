@@ -1,0 +1,14 @@
+version: 0.6.4
+files:
+  - url: https://huanshi-releases-cn-2026.oss-cn-beijing.aliyuncs.com/releases/tools/0.6.4/Huanshi-DeltaSetup-0.6.4-win-x64.exe
+    sha512: Sd9Nt6immwRxhrqxUk3X2qw4GmQR7ybtAH9/7gowDzbjGNsLx/cH376ZnQISER2fCiwPuynhfgY9R2k9hF8ZsA==
+    size: 7243272
+path: Huanshi-0.6.4-win-x64.exe
+sha512: MWFsMw8XRPVQMTB7+zhkdYurCr3/88+MmDXOK59P5f3kOlejVf70LM+Xm17+TqztnYSJdUoKru9iEqaAEiHavg==
+releaseNotes: |
+  # 幻视 0.6.4 更新公告
+
+  升级 Claude 原生任务协作。主 Bot 可同时安排多项工作，查看进度、补充要求或单独停止成员。新增交付文件核验、安全续接和计划变化提醒。优化浏览器多任务操作、账号自动登录与授权、对话学习和技能管理。支持接收管理员弹窗通知，精简任务展示和首屏加载。
+
+  完全访问下，AI 可直接运行命令、修改本机文件。请仅对可信任务使用。
+releaseDate: '2026-12-17T06:52:17.295Z'

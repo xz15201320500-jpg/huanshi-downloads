@@ -1,0 +1,49 @@
+name: Verify Huanshi 0.6.4 installed updates
+on:
+  push:
+    branches: [codex/qa-064]
+permissions:
+  contents: read
+concurrency:
+  group: verify-updates-064
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix: {"include":[{"runner":"windows-2022","base":"0.6.3","baseFile":"Huanshi-0.6.3-win-x64.exe","hash":"4c83e4f6fac7a2dac7dbfe2276ab97c9d51d0263b566e4f16c1f426f9137cb79","cold":"false","size":800361864,"bytes":244188551,"scenario":"ali-bridge","targetSha":"be38c89740f048a090f547a796ab2ef4d1972af6f46c07170b604a2110c14385","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"da754e0571dcdf0e6fb4191c13a87a333aa1315813ff6a09ec8717e6436d9d0b","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"3a74374ff8f4af5adfb0060be402c029daee0e52f91ea452b0fa686c9ea41215"},{"runner":"windows-2022","base":"0.5.42","baseFile":"Huanshi-0.5.42-win-x64.exe","hash":"63ce221c40f73fa1b51ce692d62b014663c13630839a7c629828521b157255a6","cold":"false","size":800361864,"bytes":759529189,"scenario":"ali-bridge","targetSha":"be38c89740f048a090f547a796ab2ef4d1972af6f46c07170b604a2110c14385","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"da754e0571dcdf0e6fb4191c13a87a333aa1315813ff6a09ec8717e6436d9d0b","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"3a74374ff8f4af5adfb0060be402c029daee0e52f91ea452b0fa686c9ea41215"},{"runner":"windows-2022","base":"0.6.3","baseFile":"Huanshi-0.6.3-win-x64.exe","hash":"4c83e4f6fac7a2dac7dbfe2276ab97c9d51d0263b566e4f16c1f426f9137cb79","cold":"true","size":800361864,"bytes":800361864,"scenario":"ali-bridge","targetSha":"be38c89740f048a090f547a796ab2ef4d1972af6f46c07170b604a2110c14385","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"da754e0571dcdf0e6fb4191c13a87a333aa1315813ff6a09ec8717e6436d9d0b","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"3a74374ff8f4af5adfb0060be402c029daee0e52f91ea452b0fa686c9ea41215"},{"runner":"macos-15","base":"0.6.3","baseFile":"Huanshi-0.6.3-mac-arm64.zip","hash":"3c550993ea509e6979519910fd97aa18103335d99bf3fc630297145f0dc4b6c4","cold":"false","size":1035119093,"bytes":178131824,"scenario":"ali-native","targetSha":"a5b43cb2826f443c4ee8c9dadeab296edf6138b94f9bba7c72c10f2f9a801a45","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"690592c4572e1a1b3c532b29a3200916dce267713e3ac8848035d02e0fc18ed2","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d8764aa714ef64a5b11dfc56015586a1c93f9d013444c721a86d9bc8b1fbebcd"},{"runner":"macos-15","base":"0.5.42","baseFile":"Huanshi-0.5.42-mac-arm64.zip","hash":"069a3941ec22cf337ff79ffbd3ca1e88769a03f050c35a4adf3268c00e70695b","cold":"false","size":1035119093,"bytes":322520455,"scenario":"ali-native","targetSha":"a5b43cb2826f443c4ee8c9dadeab296edf6138b94f9bba7c72c10f2f9a801a45","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"690592c4572e1a1b3c532b29a3200916dce267713e3ac8848035d02e0fc18ed2","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d8764aa714ef64a5b11dfc56015586a1c93f9d013444c721a86d9bc8b1fbebcd"},{"runner":"macos-15","base":"0.6.3","baseFile":"Huanshi-0.6.3-mac-arm64.zip","hash":"3c550993ea509e6979519910fd97aa18103335d99bf3fc630297145f0dc4b6c4","cold":"true","size":1035119093,"bytes":1035119093,"scenario":"ali-native","targetSha":"a5b43cb2826f443c4ee8c9dadeab296edf6138b94f9bba7c72c10f2f9a801a45","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"690592c4572e1a1b3c532b29a3200916dce267713e3ac8848035d02e0fc18ed2","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d8764aa714ef64a5b11dfc56015586a1c93f9d013444c721a86d9bc8b1fbebcd"},{"runner":"macos-15-intel","base":"0.6.3","baseFile":"Huanshi-0.6.3-mac-x64.zip","hash":"48fc7d8d0f610062899b30c5c249a06ff791a1dd701d80b947bdb31cfdaa6b18","cold":"false","size":1059695117,"bytes":178487292,"scenario":"ali-native","targetSha":"142105f59f6d90ebbe7a005414adafb959adabbe2185b0d6f31eede5ff03f384","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"828e545593138630f39a23dc728e4af718fa0af6b8479ee0dfdd32be6f664002","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d2977486f82fc6ae92767a0858195e8cac62b68f21d83824f79ede195cd22f33"},{"runner":"macos-15-intel","base":"0.5.42","baseFile":"Huanshi-0.5.42-mac-x64.zip","hash":"bd05a28ea0d39ed9a873525fdcaba09fa6ca8c726849604c85c8a7e8a2a77d25","cold":"false","size":1059695117,"bytes":322593882,"scenario":"ali-native","targetSha":"142105f59f6d90ebbe7a005414adafb959adabbe2185b0d6f31eede5ff03f384","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"828e545593138630f39a23dc728e4af718fa0af6b8479ee0dfdd32be6f664002","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d2977486f82fc6ae92767a0858195e8cac62b68f21d83824f79ede195cd22f33"},{"runner":"macos-15-intel","base":"0.6.3","baseFile":"Huanshi-0.6.3-mac-x64.zip","hash":"48fc7d8d0f610062899b30c5c249a06ff791a1dd701d80b947bdb31cfdaa6b18","cold":"true","size":1059695117,"bytes":1059695117,"scenario":"ali-native","targetSha":"142105f59f6d90ebbe7a005414adafb959adabbe2185b0d6f31eede5ff03f384","bridgeSha":"0ff22488297a935d2b69a75953e62868d4a98fd8b6a92881b412acc2890b3b49","asar":"828e545593138630f39a23dc728e4af718fa0af6b8479ee0dfdd32be6f664002","entry":"0227838cc1f514ef8e6471c97e97d6f400cca62c4dd9663136fabf9bdb1694ea","engine":"d2977486f82fc6ae92767a0858195e8cac62b68f21d83824f79ede195cd22f33"}]}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/qa-064
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install baseline, check for update and verify the running client
+        run: node .github/qa-064/run.cjs
+        env:
+          QA_TARGET: '0.6.4'
+          QA_BASE: ${{ matrix.base }}
+          QA_BASE_FILE: ${{ matrix.baseFile }}
+          QA_HASH: ${{ matrix.hash }}
+          QA_COLD: ${{ matrix.cold }}
+          QA_SIZE: ${{ matrix.size }}
+          PACKAGE_BYTES: ${{ matrix.bytes }}
+          QA_CACHE: ${{ matrix.scenario }}
+          TARGET_SHA: ${{ matrix.targetSha }}
+          BRIDGE_SHA: ${{ matrix.bridgeSha }}
+          QA_ASAR: ${{ matrix.asar }}
+          QA_HTML: ${{ matrix.entry }}
+          QA_ENGINE: ${{ matrix.engine }}
+          QA_INSTALL_WAIT_SECONDS: '1050'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-${{ matrix.runner }}-${{ matrix.base }}-${{ matrix.cold }}
+          path: ${{ runner.temp }}/hs-upgrade-qa/evidence.json
+          if-no-files-found: error
+          retention-days: 7

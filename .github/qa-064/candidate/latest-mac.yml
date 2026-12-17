@@ -1,0 +1,18 @@
+version: 0.6.4
+releaseNotes: "# 幻视 0.6.4 更新公告\n\n升级 Claude 原生任务协作。主 Bot 可同时安排多项工作，查看进度、补充要求或单独停止成员。新增交付文件核验、安全续接和计划变化提醒。优化浏览器多任务操作、账号自动登录与授权、对话学习和技能管理。支持接收管理员弹窗通知，精简任务展示和首屏加载。\n\n完全访问下，AI 可直接运行命令、修改本机文件。请仅对可信任务使用。\n"
+files:
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/064/Huanshi-0.6.4-mac-x64.zip
+    sha512: w9GeVRncL+Y8SHJXsvw4CcowwN0lcrtcEMzVtFbPNi1+oPVI4DVrxoD4D9LdesQmKANkn1PptO8YP5A3Or83kA==
+    size: 1059695117
+  - url: Huanshi-0.6.4-mac-x64.dmg
+    sha512: 4I2MMYykuvrBzsqBLiAvpVqLHrUfe9m2pBru6w+FGTIfEg127ctGTQwJ/6bUvfyCR2bDzccMoLhUbrevW/mnDA==
+    size: 1075990291
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/064/Huanshi-0.6.4-mac-arm64.zip
+    sha512: svgxgrfR/P4wQXnCLk/TDBTwajzU3mXETbqDFohZfrXcurKlwhnOg1YWXkvpj9Awrd/jux0HWeFMJ0Qng5RJfA==
+    size: 1035119093
+  - url: Huanshi-0.6.4-mac-arm64.dmg
+    sha512: Rul/KYczd/yS/BskTgezSvt8u3XBba0iDM0H8amohJ72S9qSmwVrgMjABdryMirPDuz0Qx3L0eK1hCQHc+uj7g==
+    size: 1048912456
+path: Huanshi-0.6.4-mac-x64.zip
+sha512: w9GeVRncL+Y8SHJXsvw4CcowwN0lcrtcEMzVtFbPNi1+oPVI4DVrxoD4D9LdesQmKANkn1PptO8YP5A3Or83kA==
+releaseDate: '2026-12-17T06:53:22.912Z'
