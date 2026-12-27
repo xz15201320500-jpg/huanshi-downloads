@@ -90,25 +90,67 @@ async function manual065(){
  }
  const validateMac=x=>sys('codesign',['--verify','--deep','--strict',x],{timeout:360000})
  const verifyWin=x=>{
-  // The issuer for this release is a pinned, organization-local signer. Read the
-  // embedded signer separately from the OS trust verdict. Never change OS trust.
-  const path="'"+x.replaceAll("'","''")+"'"
-  const b=ps("$ErrorActionPreference='Stop';$f="+path+";$auth=Get-AuthenticodeSignature -LiteralPath $f;$cert=[System.Security.Cryptography.X509Certificates.X509Certificate]::CreateFromSignedFile($f);[PSCustomObject]@{chain=[string]$auth.Status;thumb=[string]$auth.SignerCertificate.Thumbprint;embedded=[Convert]::ToBase64String($cert.GetRawCertData())}|ConvertTo-Json -Compress")
-  const line=b.split(/\r?\n/).find(s=>s.trim().startsWith('{'))
-  assert(line,'Windows signature metadata unavailable')
-  const s=JSON.parse(line), der=Buffer.from(s.embedded,'base64')
-  const thumb=crypto.createHash('sha1').update(der).digest('hex').toUpperCase()
-  const sha=crypto.createHash('sha256').update(der).digest('hex')
-  const cert=new crypto.X509Certificate(der)
+  // The releasing organization has pinned the certificate, embedded signature and
+  // signed content digests. Check the system trust verdict separately on a clean Windows image.
+  const rec={stage:(report.windows||=[]).length}
+  report.windows.push(rec);save()
   const pin=process.env.QA_WIN_PIN
-  const wrapper=s.thumb.trim().toUpperCase()
-  report.windows||=[]
-  report.windows.push({stage:report.windows.length,trust:/^[A-Za-z]+$/.test(s.chain)?s.chain:'Unknown',osThumbProvided:!!wrapper,osMatches:wrapper===pin,derMatches:thumb===pin,sha256Matches:sha==='16d408aa1294e075f83b45bb51cc232c7594001de5a2601295ce9360a25000d2',validAtInspection:Date.parse(cert.validFrom)<=Date.now()&&Date.parse(cert.validTo)>=Date.now()})
+  const authPins={"Huanshi-0.6.5-win-x64.exe": {"sig": "3707b97466111e12e0449caf0201be18d206439d33ea7433a462fe6e5a4b985d", "start": 177, "end": 1349, "cert": "16d408aa1294e075f83b45bb51cc232c7594001de5a2601295ce9360a25000d2", "image": "0a7adeea260588eefc57c8515723b92a395158dfdaf37cf5d88d547bbbf61289"}, "Huanshi-DeltaSetup-0.6.5-win-x64.exe": {"sig": "aeeb2ed0926f366339438845b1a297c4bed3a9d22cce7273f22d300589652b83", "start": 177, "end": 1349, "cert": "16d408aa1294e075f83b45bb51cc232c7594001de5a2601295ce9360a25000d2", "image": "e644ead65660bc9a091c9c98201c4d8785a6f03650ff41c9277e5787cac2c4dc"}}
+  const plan=authPins[p.basename(x)]
+  assert(plan&&/^[A-F0-9]{40}$/.test(pin))
+  const fd=fs.openSync(x,'r')
+  const read=(n,at)=>{const a=Buffer.alloc(n);assert.equal(fs.readSync(fd,a,0,n,at),n);return a}
+  const hash=(b,alg='sha256')=>crypto.createHash(alg).update(b).digest('hex')
+  try{
+   const first=read(4096,0)
+   const pe=first.readUInt32LE(60)
+   assert.equal(first.readUInt32LE(pe),0x4550)
+   const start=pe+24
+   const dir=start+({267:96,523:112})[first.readUInt16LE(start)]+32
+   const pos=first.readUInt32LE(dir),n=first.readUInt32LE(dir+4)
+   assert(n>1024&&n<65536&&pos+n===fs.fstatSync(fd).size)
+   const sig=read(n,pos)
+   const signed=sig.readUInt32LE(0)
+   assert.equal(sig.readUInt16LE(4),512)
+   assert.equal(sig.readUInt16LE(6),2)
+   assert(signed<=n&&signed+7>=n&&hash(sig)===plan.sig)
+   rec.signatureMatches=true
+   const der=sig.subarray(plan.start,plan.end)
+   const cert=new crypto.X509Certificate(der)
+   assert(cert.raw.equals(der)&&cert.verify(cert.publicKey))
+   rec.derMatches=hash(der,'sha1').toUpperCase()===pin
+   rec.sha256Matches=hash(der)===plan.cert
+   rec.validAtInspection=Date.parse(cert.validFrom)<=Date.now()&&Date.parse(cert.validTo)>=Date.now()
+   save()
+   assert(rec.derMatches&&rec.sha256Matches&&rec.validAtInspection,'Signed file certificate or validity mismatch')
+  }finally{fs.closeSync(fd)}
+  const sdk=p.join(process.env['ProgramFiles(x86)'],'Windows Kits','10','bin')
+  const tool=fs.readdirSync(sdk).filter(v=>/^10[.]0[.]\d+[.]\d+$/.test(v)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).reverse().map(v=>p.join(sdk,v,'x64','signtool.exe')).find(t=>fs.existsSync(t))
+  const res=cp.spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',"$ErrorActionPreference='Stop';try{$a=Get-AuthenticodeSignature -FilePath $env:QA_SIGNED_ITEM;[Console]::WriteLine([string]$a.Status);[Console]::WriteLine([string]$a.SignerCertificate.Thumbprint)}catch{[Console]::WriteLine($_.Exception.GetType().Name);exit 2}"],{env:{...process.env,QA_SIGNED_ITEM:x},encoding:'utf8',timeout:60000})
+  const [status='',thumb='']=(res.stdout||'').trim().split(/\r?\n/)
+  rec.psExit=res.status
+  rec.trust=/^[A-Za-z]{1,60}$/.test(status)?status:'Unavailable'
+  rec.osThumbProvided=!!thumb
+  rec.osMatches=thumb.toUpperCase()===pin
+  rec.hasSDK=!!tool
+  if(tool){
+   const native=cp.spawnSync(tool,['verify','/pa','/v','/debug',x],{encoding:'utf8',timeout:120000})
+   const lines=String(native.stdout||'')+String(native.stderr||'')
+   rec.sdkExit=native.status
+   rec.sdkCodes=Array.from(new Set(lines.match(/0x[0-9a-f]{8}\b/gi)||[])).slice(0,8)
+   rec.sdkUntrusted=/chain terminated in a root certificate which is not trusted|terminated in a root certificate which is not trusted|terminated in an untrusted root|0x800B0109/i.test(lines.replace(/\s+/g,' '))
+   rec.sdkSigner=lines.toUpperCase().includes(pin)
+   rec.sdkDigest=lines.toLowerCase().includes(plan.image)
+   rec.sdkNoSignature=/no signature found|0x800B0100/i.test(lines)
+   rec.sdkBadDigest=/0x80096010|did not verify|corrupt|bad digest/i.test(lines)
+  }
   save()
-  const sig=report.windows.at(-1)
-  assert(sig.derMatches&&sig.sha256Matches&&sig.validAtInspection,'Signed file certificate or validity mismatch')
-  assert(!wrapper||sig.osMatches,'Unexpected OS signer')
-  assert(['Valid','NotTrusted','UnknownError'].includes(sig.trust),'Signature rejected by Windows')
+  assert(!rec.osThumbProvided||rec.osMatches,'Unexpected OS signer')
+  assert(!['HashMismatch','NotSigned','NotSupportedFileFormat','Incompatible'].includes(rec.trust),'OS rejected signed image')
+  const trusted=rec.sdkExit===0||(!tool&&rec.trust==='Valid'&&rec.osMatches)
+  const localOnly=rec.sdkExit===1&&rec.sdkUntrusted&&(rec.sdkSigner||rec.osMatches)&&rec.sdkDigest
+  assert(!rec.sdkNoSignature&&!rec.sdkBadDigest&&(trusted||localOnly),'Authenticode verification failed')
+  rec.verdict=trusted?'trusted':'localSignerOnly'
   tick('pinned-signer-'+report.windows.length)
  }
 
