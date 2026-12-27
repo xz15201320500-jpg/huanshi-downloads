@@ -1,0 +1,18 @@
+version: 0.6.5
+releaseNotes: "# 幻视 0.6.5 更新公告\n\n优化 AI 对话、Bot 协作与任务恢复，改进图片和文件预览，更新服务器连接与客户端升级机制。\n\n请保存工作并退出幻视，打开下方链接，选择 Windows 或 Mac 版本下载，按提示覆盖安装。无需卸载旧版。旧版服务将逐步停用，请尽快更新。\n\nhttps://huanshi.gcnh.cc/desktop-updates/downloads.html\n"
+files:
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/065/Huanshi-0.6.5-mac-x64.zip
+    sha512: lTKsmfufGn7sOyMwgQa4wTgTKBHcv1X9RLXZ13L7GlilG28d6HAyGSlW2BxCqTPr/pxgOWxCfaI+UorO5Ih8/A==
+    size: 1073710785
+  - url: Huanshi-0.6.5-mac-x64.dmg
+    sha512: AjsyezPtBYUKDuv/y7KK2sFtJjcy7F/h8z25SKMYuq5DB3WUWYxP76gw0RSMO8HETp5v3tmrvrZnxHH5XTgpNw==
+    size: 1090608069
+  - url: https://huanshi.gcnh.cc/desktop-updates/compat/065/Huanshi-0.6.5-mac-arm64.zip
+    sha512: O1MFc7mjUTkXyhx+alyQPhS7ztMelr3hmdRIgY5TvDqhKakqwUNA3wO6LSsiTN77chZAonr+0j49QsxxQS+0ew==
+    size: 1049203359
+  - url: Huanshi-0.6.5-mac-arm64.dmg
+    sha512: meMH1iQaeRJ2I8PUZ4pMjQw1HzFBKMNMOVwQp8jS2VKe3hUPaQFXeyjm1rZGcy3mWQUtjXMEY0iEw81ebx5X8w==
+    size: 1063663196
+path: Huanshi-0.6.5-mac-x64.zip
+sha512: lTKsmfufGn7sOyMwgQa4wTgTKBHcv1X9RLXZ13L7GlilG28d6HAyGSlW2BxCqTPr/pxgOWxCfaI+UorO5Ih8/A==
+releaseDate: '2026-12-27T03:27:56.618Z'

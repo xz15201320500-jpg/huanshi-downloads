@@ -1,0 +1,16 @@
+version: 0.6.5
+files:
+  - url: https://huanshi-releases-cn-2026.oss-cn-beijing.aliyuncs.com/releases/tools/0.6.5/Huanshi-DeltaSetup-0.6.5-win-x64.exe
+    sha512: UykQU6FjNsO6skUnffR3bED+OVA3tm2HLJznpXKG2DpjY0dd06vts8ahKK7xXYnb3ptZus+kNUV8+l768D2n7w==
+    size: 7251464
+path: Huanshi-0.6.5-win-x64.exe
+sha512: JGX2LFr7D5UxUtNiJ3Ey4ZDMoeoAKseTgZso+uMAEynmmLvfT+iDDfntM3jApDwHzNIu9sLk6ciZpy2ZOu3amQ==
+releaseNotes: |
+  # 幻视 0.6.5 更新公告
+
+  优化 AI 对话、Bot 协作与任务恢复，改进图片和文件预览，更新服务器连接与客户端升级机制。
+
+  请保存工作并退出幻视，打开下方链接，选择 Windows 或 Mac 版本下载，按提示覆盖安装。无需卸载旧版。旧版服务将逐步停用，请尽快更新。
+
+  https://huanshi.gcnh.cc/desktop-updates/downloads.html
+releaseDate: '2026-12-27T03:27:12.052Z'
