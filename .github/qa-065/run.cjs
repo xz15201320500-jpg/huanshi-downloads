@@ -74,7 +74,12 @@ async function manual065(){
  report.baselineCacheSeeded=fs.existsSync(oldCache)
  if(report.baselineCacheSeeded){
   assert(fs.lstatSync(oldCache).isFile());assert.equal(await digest(oldCache),process.env.QA_HASH)
-  fs.renameSync(oldCache,p.join(root,'baseline-seed-only'))
+  // The installed cache and runner temp can be on different drives.
+  const held=p.join(p.dirname(oldCache),'held-for-065-qa-'+process.env.GITHUB_RUN_ID)
+  assert(!fs.existsSync(held))
+  fs.renameSync(oldCache,held)
+  assert.equal(await digest(held),process.env.QA_HASH)
+  tick('cache-held-on-same-volume')
  }
  assert(!fs.existsSync(oldCache));report.cacheEmptyBeforeDownload=true
  const startFree=Number(fs.statfsSync(root).bavail)*Number(fs.statfsSync(root).bsize)
