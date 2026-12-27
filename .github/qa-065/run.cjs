@@ -90,9 +90,28 @@ async function manual065(){
  }
  const validateMac=x=>sys('codesign',['--verify','--deep','--strict',x],{timeout:360000})
  const verifyWin=x=>{
-  const code="$s=Get-AuthenticodeSignature -LiteralPath '"+x.replaceAll("'","''")+"'; $s.SignerCertificate.Thumbprint"
-  assert.equal(ps(code).toUpperCase(),process.env.QA_WIN_PIN)
+  // The issuer for this release is a pinned, organization-local signer. Read the
+  // embedded signer separately from the OS trust verdict. Never change OS trust.
+  const path="'"+x.replaceAll("'","''")+"'"
+  const b=ps("$ErrorActionPreference='Stop';$f="+path+";$auth=Get-AuthenticodeSignature -LiteralPath $f;$cert=[System.Security.Cryptography.X509Certificates.X509Certificate]::CreateFromSignedFile($f);[PSCustomObject]@{chain=[string]$auth.Status;thumb=[string]$auth.SignerCertificate.Thumbprint;embedded=[Convert]::ToBase64String($cert.GetRawCertData())}|ConvertTo-Json -Compress")
+  const line=b.split(/\r?\n/).find(s=>s.trim().startsWith('{'))
+  assert(line,'Windows signature metadata unavailable')
+  const s=JSON.parse(line), der=Buffer.from(s.embedded,'base64')
+  const thumb=crypto.createHash('sha1').update(der).digest('hex').toUpperCase()
+  const sha=crypto.createHash('sha256').update(der).digest('hex')
+  const cert=new crypto.X509Certificate(der)
+  const pin=process.env.QA_WIN_PIN
+  const wrapper=s.thumb.trim().toUpperCase()
+  report.windows||=[]
+  report.windows.push({stage:report.windows.length,trust:/^[A-Za-z]+$/.test(s.chain)?s.chain:'Unknown',osThumbProvided:!!wrapper,osMatches:wrapper===pin,derMatches:thumb===pin,sha256Matches:sha==='16d408aa1294e075f83b45bb51cc232c7594001de5a2601295ce9360a25000d2',validAtInspection:Date.parse(cert.validFrom)<=Date.now()&&Date.parse(cert.validTo)>=Date.now()})
+  save()
+  const sig=report.windows.at(-1)
+  assert(sig.derMatches&&sig.sha256Matches&&sig.validAtInspection,'Signed file certificate or validity mismatch')
+  assert(!wrapper||sig.osMatches,'Unexpected OS signer')
+  assert(['Valid','NotTrusted','UnknownError'].includes(sig.trust),'Signature rejected by Windows')
+  tick('pinned-signer-'+report.windows.length)
  }
+
  let rebuilt
  if(cold){
   tick('clean-download')
@@ -159,4 +178,4 @@ async function manual065(){
  if(report.scenario==='ali-bridge'){await require('./ali-bridge.cjs')({root,old,cache,oldCache,report,tick,start,devPage,installedVersion,sleep,digest,waitForInstaller});await checkInstalled();return}
  if(report.scenario==='ali-native'){await require('./ali-native.cjs')({root,old,suffix,cache,oldCache,report,save,tick,start,devPage,installedVersion,processIds,sleep,sys,digest});await checkInstalled();return}
  throw Error('Unsupported acceptance scenario');
-})().catch(e=>{report.error=String(e.message).split('\n')[0].split(os.homedir()).shift().slice(0,104);save();console.error('Installation check failed at',Object.keys(report.stages).at(-1));process.exitCode=1})
+})().catch(e=>{report.failureLine=(String(e.stack).match(/run[.]cjs:(\d+):/)||[])[1];report.error=String(e.message).split('\n')[0].split(os.homedir()).shift().slice(0,104);save();console.error('Installation check failed at',Object.keys(report.stages).at(-1));process.exitCode=1})
